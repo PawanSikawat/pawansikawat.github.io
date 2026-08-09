@@ -433,19 +433,19 @@
       <div class="fstat">
         <div class="fmet"><span class="fn">~96×</span><span class="fl">faster than Meltano — 712k rows/s on a reproducible 1M-row move</span></div>
         <div class="fmet"><span class="fn">~62×</span><span class="fl">less memory — 11.8&nbsp;MiB vs 724&nbsp;MiB, with exact row parity</span></div>
-        <div class="fmet"><span class="fn">49</span><span class="fl">connectors — 28 sources &amp; 21 sinks, each an opt-in Cargo feature</span></div>
+        <div class="fmet"><span class="fn">66</span><span class="fl">connectors — 37 sources &amp; 29 sinks, each an opt-in Cargo feature</span></div>
       </div>
       <p>It's a full <b>runtime</b>, not just connectors: incremental &amp; resumable replication, change-data-capture, <b>effectively-once delivery</b>, upsert/delete write modes, data-quality checks, versioned data contracts, PII masking, freshness/volume SLA monitoring, dead-letter queues, adaptive batch sizing, secrets-manager interpolation, OpenLineage lineage, and built-in Prometheus metrics + tracing — all with <b>zero per-connector code</b>. One binary, many runtimes: <code>run</code> (one-shot), <code>serve</code> (an HTTP control plane with bounded concurrency, durable run history, event-driven triggers, and lease-based orphan fencing across a cluster), <code>schedule</code> (cron), and <code>backfill</code> (resumable historical replay) — and third parties extend it through a documented connector SDK and protocol.</p>
       <div class="chips">
-        <span class="chip">Rust</span><span class="chip">49 connectors</span><span class="chip">~96× vs Meltano</span>
+        <span class="chip">Rust</span><span class="chip">66 connectors</span><span class="chip">~96× vs Meltano</span>
         <span class="chip">Effectively-once</span><span class="chip">Change-data-capture</span><span class="chip">Data contracts</span>
         <span class="chip">DuckDB SQL transform</span><span class="chip">HTTP control plane</span><span class="chip">OpenLineage</span><span class="chip">Connector SDK</span>
       </div>
       <div class="actions" style="margin-top:1.4rem">
-        <a class="btn primary" href="https://github.com/PawanSikawat/faucet-stream" target="_blank" rel="noopener">Repository ↗</a>
+        <a class="btn primary" href="https://github.com/faucet-hq/faucet-stream" target="_blank" rel="noopener">Repository ↗</a>
         <a class="btn" href="https://crates.io/crates/faucet-stream" target="_blank" rel="noopener">crates.io ↗</a>
-        <a class="btn" href="https://pawansikawat.github.io/faucet-stream/" target="_blank" rel="noopener">Docs ↗</a>
-        <a class="btn" href="https://github.com/PawanSikawat/faucet-stream/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks ↗</a>
+        <a class="btn" href="https://faucet-hq.github.io/faucet-stream/" target="_blank" rel="noopener">Docs ↗</a>
+        <a class="btn" href="https://github.com/faucet-hq/faucet-stream/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks ↗</a>
       </div>
     </div>
   </section>
