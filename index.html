@@ -251,9 +251,11 @@
   .taglist span { font-family: var(--mono); font-size: .8rem; padding: .32rem .6rem; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
 
   .certs { display: grid; gap: .7rem; }
-  .cert { display: flex; gap: 1rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px dashed var(--line); }
+  .cert { display: flex; gap: 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px dashed var(--line); }
   .cert:last-child { border-bottom: none; }
+  .cert .cert-badge { width: 46px; height: 46px; flex: 0 0 46px; object-fit: contain; }
   .cert .d { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); min-width: 6.5rem; }
+  .cert .t { flex: 1; min-width: 0; }
   .cert .t b { font-weight: 650; }
   .cert .t span { color: var(--ink-3); }
 
@@ -489,11 +491,11 @@
   <section class="wrap reveal">
     <p class="eyebrow">Certifications</p>
     <div class="certs">
-      <div class="cert"><div class="d">Apr 2024</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/6d6baa30-0b7d-4acc-af95-b25dcf98ebbf/public_url" target="_blank" rel="noopener"><b>CKS — Certified Kubernetes Security Specialist</b> ↗</a> <span>· The Linux Foundation</span></div></div>
-      <div class="cert"><div class="d">Apr 2024</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/7f517e8a-ba17-4bfa-b3f5-93df84fae197/public_url" target="_blank" rel="noopener"><b>CKA — Certified Kubernetes Administrator</b> ↗</a> <span>· The Linux Foundation</span></div></div>
-      <div class="cert"><div class="d">Apr 2024</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/63693d69-34a0-4592-8534-36056d8e77b9/public_url" target="_blank" rel="noopener"><b>Terraform Associate (003)</b> ↗</a> <span>· HashiCorp</span></div></div>
-      <div class="cert"><div class="d">Jan 2022</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/c2964cd4-98f1-420b-af67-a18f071f8c6f/public_url" target="_blank" rel="noopener"><b>AWS Certified Data Analytics — Specialty</b> ↗</a> <span>· Amazon Web Services</span></div></div>
-      <div class="cert"><div class="d">Dec 2021</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/42c255d0-42df-45c7-b927-d874ec8885dc/public_url" target="_blank" rel="noopener"><b>AWS Certified Solutions Architect — Associate</b> ↗</a> <span>· Amazon Web Services</span></div></div>
+      <div class="cert"><img class="cert-badge" src="https://images.credly.com/images/9945dfcb-1cca-4529-85e6-db1be3782210/kubernetes-security-specialist-logo2.png" alt="" loading="lazy" /><div class="d">Apr 2024</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/6d6baa30-0b7d-4acc-af95-b25dcf98ebbf/public_url" target="_blank" rel="noopener"><b>CKS — Certified Kubernetes Security Specialist</b> ↗</a> <span>· The Linux Foundation</span></div></div>
+      <div class="cert"><img class="cert-badge" src="https://images.credly.com/images/8b8ed108-e77d-4396-ac59-2504583b9d54/cka_from_cncfsite__281_29.png" alt="" loading="lazy" /><div class="d">Apr 2024</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/7f517e8a-ba17-4bfa-b3f5-93df84fae197/public_url" target="_blank" rel="noopener"><b>CKA — Certified Kubernetes Administrator</b> ↗</a> <span>· The Linux Foundation</span></div></div>
+      <div class="cert"><img class="cert-badge" src="https://images.credly.com/images/0dc62494-dc94-469a-83af-e35309f27356/blob" alt="" loading="lazy" /><div class="d">Apr 2024</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/63693d69-34a0-4592-8534-36056d8e77b9/public_url" target="_blank" rel="noopener"><b>Terraform Associate (003)</b> ↗</a> <span>· HashiCorp</span></div></div>
+      <div class="cert"><img class="cert-badge" src="https://images.credly.com/images/6430efe4-0ac0-4df6-8f1b-9559d8fcdf27/image.png" alt="" loading="lazy" /><div class="d">Jan 2022</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/c2964cd4-98f1-420b-af67-a18f071f8c6f/public_url" target="_blank" rel="noopener"><b>AWS Certified Data Analytics — Specialty</b> ↗</a> <span>· Amazon Web Services</span></div></div>
+      <div class="cert"><img class="cert-badge" src="https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" alt="" loading="lazy" /><div class="d">Dec 2021</div><div class="t"><a class="cert-link" href="https://www.credly.com/badges/42c255d0-42df-45c7-b927-d874ec8885dc/public_url" target="_blank" rel="noopener"><b>AWS Certified Solutions Architect — Associate</b> ↗</a> <span>· Amazon Web Services</span></div></div>
     </div>
   </section>
 
