@@ -336,8 +336,63 @@
     .card:hover, .feature:hover { transform: none; }
   }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* ── ATS / print view ─────────────────────────────────────────────────────
+     A clean, one-column, black-on-white, resume-shaped rendering. Toggle it
+     on-screen with the ATS button (adds .ats-preview to <html>); the same view
+     is applied automatically when printing (beforeprint), so Cmd/Ctrl+P yields
+     an ATS-friendly PDF. Hides web-only chrome: hero animation, GitHub
+     activity, badge images, and all buttons. */
+  :root.ats-preview {
+    --paper:#fff; --surface:#fff; --surface-2:#fff;
+    --ink:#000; --ink-2:#1a1a1a; --ink-3:#333; --line:#bbb;
+    --accent:#000; --accent-ink:#000; --signal:#000;
+    --readout-bg:#fff; --readout-fg:#000; --readout-accent:#000; --shadow:none;
+    background:#fff;
+  }
+  :root.ats-preview body { background:#fff; color:#000; }
+  :root.ats-preview #flow,
+  :root.ats-preview #gh-activity,
+  :root.ats-preview .theme-toggle,
+  :root.ats-preview .actions,
+  :root.ats-preview .cert-badge { display:none !important; }
+  :root.ats-preview .hero { background:#fff !important; border-bottom:1px solid #bbb; }
+  :root.ats-preview a { color:#000 !important; text-decoration:none !important; }
+  :root.ats-preview .reveal { opacity:1 !important; transform:none !important; }
+  :root.ats-preview main > section:nth-of-type(even)::before { display:none !important; }
+  :root.ats-preview .card,
+  :root.ats-preview .feature,
+  :root.ats-preview .readout,
+  :root.ats-preview .contact { box-shadow:none !important; border-color:#bbb !important; }
+  :root.ats-preview .feature::before { display:none !important; }
+  :root.ats-preview .metric .l { color:#333 !important; }
+  :root.ats-preview .contact { background:#fff !important; color:#000 !important; }
+  :root.ats-preview .contact h2, :root.ats-preview .contact p { color:#000 !important; }
+  :root.ats-preview .role, :root.ats-preview .cert,
+  :root.ats-preview .card, :root.ats-preview .feature { break-inside: avoid; }
+  :root.ats-preview .ats-toggle { right: 1rem; }
+
+  /* ATS toggle pill (sits just left of the theme toggle) */
+  .ats-toggle {
+    position: fixed; top: 1rem; right: 4.4rem; z-index: 50;
+    height: 42px; padding: 0 .95rem; border-radius: 21px;
+    display: inline-flex; align-items: center; cursor: pointer;
+    font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .08em;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .ats-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .ats-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ats-toggle[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  @media print {
+    @page { margin: 14mm; }
+    .theme-toggle, .ats-toggle { display: none !important; }
+  }
 </style>
 
+<button id="ats-toggle" class="ats-toggle" type="button" aria-pressed="false" aria-label="Toggle ATS résumé preview" title="Preview the page as an ATS-friendly résumé (this is also how it prints)">ATS</button>
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -355,6 +410,21 @@
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
+  })();
+</script>
+<script>
+  // ATS preview: toggle a clean, resume-shaped, black-on-white view on-screen,
+  // and always render that same view when printing (so Cmd/Ctrl+P is ATS-clean).
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("ats-toggle");
+    var pinned = false;
+    if (btn) btn.addEventListener("click", function () {
+      pinned = root.classList.toggle("ats-preview");
+      btn.setAttribute("aria-pressed", pinned ? "true" : "false");
+    });
+    window.addEventListener("beforeprint", function () { root.classList.add("ats-preview"); });
+    window.addEventListener("afterprint", function () { if (!pinned) root.classList.remove("ats-preview"); });
   })();
 </script>
 
@@ -468,7 +538,7 @@
     </div>
   </section>
 
-  <section class="wrap reveal">
+  <section class="wrap reveal" id="gh-activity">
     <p class="eyebrow">GitHub activity</p>
     <a href="https://github.com/PawanSikawat" target="_blank" rel="noopener" style="display:block" aria-label="Pawan Sikawat's GitHub profile">
       <div class="card gh-graph">
