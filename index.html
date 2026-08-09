@@ -260,6 +260,19 @@
   .edu .deg { color: var(--ink-2); }
   .edu .when { font-family: var(--mono); font-size: .8rem; color: var(--ink-3); }
 
+  /* ── GitHub activity ──────────────────────────────────────────────────── */
+  /* Third-party image widgets (contribution heatmap + stat cards), tinted to
+     the cobalt accent with transparent backgrounds so they read in both themes.
+     They're static images, so they don't follow the manual theme toggle — a
+     muted-gray text colour keeps them legible on light and dark paper alike. */
+  .gh-graph { overflow-x: auto; padding: 1.2rem 1.3rem; }
+  .gh-graph img { width: 100%; min-width: 640px; height: auto; display: block; }
+  .gh-cards { margin-top: 1rem; }
+  .gh-cards .card { display: flex; align-items: center; justify-content: center; padding: 1.3rem; }
+  .gh-cards img { width: 100%; height: auto; max-width: 480px; }
+  .gh-cap { font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 .8rem; font-weight: 600; }
+  .gh-note { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); margin-top: 1.2rem; }
+
   /* ── Contact / footer ─────────────────────────────────────────────────── */
   .contact { background: var(--readout-bg); color: var(--readout-fg); border-radius: var(--radius); padding: clamp(1.8rem, 5vw, 3rem); text-align: center; box-shadow: var(--shadow); }
   .contact h2 { color: var(--readout-fg); }
@@ -435,6 +448,22 @@
         <a class="btn" href="https://github.com/PawanSikawat/faucet-stream/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks ↗</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="eyebrow">GitHub activity</p>
+    <a href="https://github.com/PawanSikawat" target="_blank" rel="noopener" style="display:block" aria-label="Pawan Sikawat's GitHub profile">
+      <div class="card gh-graph">
+        <p class="gh-cap">Contributions · last 12 months</p>
+        <img src="https://ghchart.rshah.org/3b5bdb/PawanSikawat" alt="Pawan Sikawat's GitHub contribution graph over the last year" loading="lazy" />
+      </div>
+    </a>
+    <div class="gh-cards">
+      <a class="card" href="https://github.com/PawanSikawat" target="_blank" rel="noopener" aria-label="GitHub contribution streak">
+        <img src="https://streak-stats.demolab.com/?user=PawanSikawat&amp;hide_border=true&amp;background=00000000&amp;ring=3b5bdb&amp;fire=3b5bdb&amp;currStreakLabel=3b5bdb&amp;sideLabels=768390&amp;dates=768390&amp;currStreakNum=768390&amp;sideNums=768390&amp;stroke=768390" alt="GitHub contribution streak — current streak, longest streak, and total contributions" loading="lazy" />
+      </a>
+    </div>
+    <p class="gh-note">Live from GitHub — public contribution data, refreshed on each visit. Rendered via ghchart &amp; github-readme-streak-stats.</p>
   </section>
 
   <section class="wrap reveal">
