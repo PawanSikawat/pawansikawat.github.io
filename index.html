@@ -588,7 +588,7 @@
         <div class="fmet"><span class="fn">~96×</span><span class="fl">faster than Meltano — 712k rows/s on a reproducible 1M-row move</span></div>
         <div class="fmet"><span class="fn">~62×</span><span class="fl">less memory — 11.8&nbsp;MiB vs 724&nbsp;MiB, with exact row parity</span></div>
         <div class="fmet"><span class="fn">66</span><span class="fl">connectors — 37 sources &amp; 29 sinks, each an opt-in Cargo feature</span></div>
-        <div class="fmet"><span class="fn" id="crates-downloads">2.9k</span><span class="fl">downloads on crates.io — live count</span></div>
+        <div class="fmet"><span class="fn" id="crates-downloads">…</span><span class="fl">downloads on crates.io — live count</span></div>
       </div>
       <p>It's a full <b>runtime</b>, not just connectors: incremental &amp; resumable replication, change-data-capture, <b>effectively-once delivery</b>, upsert/delete write modes, data-quality checks, versioned data contracts, PII masking, freshness/volume SLA monitoring, dead-letter queues, adaptive batch sizing, secrets-manager interpolation, OpenLineage lineage, and built-in Prometheus metrics + tracing — all with <b>zero per-connector code</b>. One binary, many runtimes: <code>run</code> (one-shot), <code>serve</code> (an HTTP control plane with bounded concurrency, durable run history, event-driven triggers, and lease-based orphan fencing across a cluster), <code>schedule</code> (cron), and <code>backfill</code> (resumable historical replay) — and third parties extend it through a documented connector SDK and protocol.</p>
       <div class="chips">
@@ -754,8 +754,8 @@
     els.forEach(function (e) { io.observe(e); });
   })();
 
-  // Live crates.io download count for the project's core crate. Falls back to
-  // the hardcoded value already in the DOM if the API is unreachable.
+  // Live crates.io download count for the project's core crate. Shows "NA" if
+  // the API is unreachable — never a fabricated value (it's advertised as live).
   (function () {
     var el = document.getElementById("crates-downloads");
     if (!el) return;
@@ -768,8 +768,8 @@
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (d) {
         var n = d && d.crate && d.crate.downloads;
-        if (typeof n === "number") el.textContent = fmt(n);
+        el.textContent = (typeof n === "number") ? fmt(n) : "NA";
       })
-      .catch(function () { /* keep the hardcoded fallback */ });
+      .catch(function () { el.textContent = "NA"; });
   })();
 </script>
