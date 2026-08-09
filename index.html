@@ -464,7 +464,9 @@
 </script>
 <script>
   // "Get in touch" popover — reveal email + phone; click-outside / Escape closes.
-  (function () {
+  // Deferred to DOMContentLoaded because the button lives further down the page
+  // than this script.
+  document.addEventListener("DOMContentLoaded", function () {
     var wrap = document.getElementById("getintouch");
     if (!wrap) return;
     var btn = document.getElementById("getintouch-btn");
@@ -474,7 +476,7 @@
     function open() { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); document.addEventListener("click", onDoc); document.addEventListener("keydown", onKey); }
     function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("click", onDoc); document.removeEventListener("keydown", onKey); }
     btn.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden ? open() : close(); });
-  })();
+  });
 </script>
 
 <header class="hero">
