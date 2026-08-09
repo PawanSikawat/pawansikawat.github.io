@@ -394,6 +394,11 @@
   :root.ats-preview .role, :root.ats-preview .cert,
   :root.ats-preview .card, :root.ats-preview .feature { break-inside: avoid; }
   :root.ats-preview .ats-toggle { right: 1rem; }
+  /* Plain-text contact line — hidden on the live site, shown in ATS/print so the
+     résumé always carries email, phone, GitHub, and LinkedIn. */
+  .ats-contact { display: none; }
+  :root.ats-preview .ats-contact { display: block; font-family: var(--mono); font-size: .82rem; color: #000; margin: .5rem 0 0; }
+  :root.ats-preview .ats-contact a { color: #000 !important; }
 
   /* ATS toggle pill (sits just left of the theme toggle) */
   .ats-toggle {
@@ -488,6 +493,7 @@
   <div class="wrap">
     <h1 class="hero-name">Pawan Sikawat</h1>
     <p class="hero-role">Senior Software Engineer · <b>Data Platform</b> · <b>Platform &amp; Infrastructure</b> · Hyderabad, India</p>
+    <p class="ats-contact"><a href="tel:+918003522534">+91 8003522534</a> · <a href="mailto:pawanksikawat@gmail.com">pawanksikawat@gmail.com</a> · <a href="https://github.com/PawanSikawat" target="_blank" rel="noopener">github.com/PawanSikawat</a> · <a href="https://www.linkedin.com/in/pawan-sikawat" target="_blank" rel="noopener">linkedin.com/in/pawan-sikawat</a></p>
     <p class="hero-lede">I build <em>config-driven data platforms</em> — and the infrastructure that keeps them fast, durable, and cheap.</p>
     <div class="actions">
       <span class="contact-menu" id="getintouch">
