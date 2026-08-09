@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,10 +17,46 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # Production (main) is served from the site root.
+      - name: Checkout main (production)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      # Staging (dev) is served under /dev/. It's optional — if the branch
+      # doesn't exist yet, the whole /dev/ leg is skipped and only production
+      # is published.
+      - name: Detect dev branch
+        id: devcheck
+        working-directory: site
+        run: |
+          if git ls-remote --exit-code --heads origin dev >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout dev (staging)
+        if: steps.devcheck.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          path: dev-src
+
+      - name: Stage dev under /dev
+        if: steps.devcheck.outputs.exists == 'true'
+        run: |
+          mkdir -p site/dev
+          rsync -a --exclude='.git' --exclude='.github' dev-src/ site/dev/
+
+      # Publish only the site tree — drop VCS/CI metadata from the root.
+      - name: Strip metadata
+        run: rm -rf site/.git site/.github
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4

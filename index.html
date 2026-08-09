@@ -1,5 +1,7 @@
 <title>Pawan Sikawat — Platform & Data Engineer</title>
 <meta name="description" content="Pawan Sikawat — Senior Software Engineer building config-driven data platforms and the infrastructure that keeps them fast, durable, and cheap." />
+<!-- faucet mark (matches the faucet-stream docs), inlined so it resolves at any path -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYgMTEgMTEyIDExMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxNEI4QTYiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNTUgNDAgVjI0Ii8+PHBhdGggZD0iTTQzIDI0IEg2NyIvPgogICAgPHBhdGggZD0iTTMyIDQwIEg3OCBhMTUgMTUgMCAwIDEgMTUgMTUgVjY2Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiMxNEI4QTYiPgogICAgPGNpcmNsZSBjeD0iOTMiIGN5PSI4MiIgcj0iNiIvPgogICAgPGNpcmNsZSBjeD0iOTMiIGN5PSI5OSIgcj0iNSIgb3BhY2l0eT0iMC43Ii8+CiAgICA8Y2lyY2xlIGN4PSI5MyIgY3k9IjExMiIgcj0iNCIgb3BhY2l0eT0iMC40NSIvPgogIDwvZz4KPC9zdmc+Cg==" />
 
 <script>
   // Apply a saved theme before first paint (no flash); with none, follow the OS.
@@ -260,6 +262,19 @@
   .edu .deg { color: var(--ink-2); }
   .edu .when { font-family: var(--mono); font-size: .8rem; color: var(--ink-3); }
 
+  /* ── GitHub activity ──────────────────────────────────────────────────── */
+  /* Third-party image widgets (contribution heatmap + stat cards), tinted to
+     the cobalt accent with transparent backgrounds so they read in both themes.
+     They're static images, so they don't follow the manual theme toggle — a
+     muted-gray text colour keeps them legible on light and dark paper alike. */
+  .gh-graph { overflow-x: auto; padding: 1.2rem 1.3rem; }
+  .gh-graph img { width: 100%; min-width: 640px; height: auto; display: block; }
+  .gh-cards { margin-top: 1rem; }
+  .gh-cards .card { display: flex; align-items: center; justify-content: center; padding: 1.3rem; }
+  .gh-cards img { width: 100%; height: auto; max-width: 480px; }
+  .gh-cap { font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 .8rem; font-weight: 600; }
+  .gh-note { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); margin-top: 1.2rem; }
+
   /* ── Contact / footer ─────────────────────────────────────────────────── */
   .contact { background: var(--readout-bg); color: var(--readout-fg); border-radius: var(--radius); padding: clamp(1.8rem, 5vw, 3rem); text-align: center; box-shadow: var(--shadow); }
   .contact h2 { color: var(--readout-fg); }
@@ -420,21 +435,37 @@
       <div class="fstat">
         <div class="fmet"><span class="fn">~96×</span><span class="fl">faster than Meltano — 712k rows/s on a reproducible 1M-row move</span></div>
         <div class="fmet"><span class="fn">~62×</span><span class="fl">less memory — 11.8&nbsp;MiB vs 724&nbsp;MiB, with exact row parity</span></div>
-        <div class="fmet"><span class="fn">49</span><span class="fl">connectors — 28 sources &amp; 21 sinks, each an opt-in Cargo feature</span></div>
+        <div class="fmet"><span class="fn">66</span><span class="fl">connectors — 37 sources &amp; 29 sinks, each an opt-in Cargo feature</span></div>
       </div>
       <p>It's a full <b>runtime</b>, not just connectors: incremental &amp; resumable replication, change-data-capture, <b>effectively-once delivery</b>, upsert/delete write modes, data-quality checks, versioned data contracts, PII masking, freshness/volume SLA monitoring, dead-letter queues, adaptive batch sizing, secrets-manager interpolation, OpenLineage lineage, and built-in Prometheus metrics + tracing — all with <b>zero per-connector code</b>. One binary, many runtimes: <code>run</code> (one-shot), <code>serve</code> (an HTTP control plane with bounded concurrency, durable run history, event-driven triggers, and lease-based orphan fencing across a cluster), <code>schedule</code> (cron), and <code>backfill</code> (resumable historical replay) — and third parties extend it through a documented connector SDK and protocol.</p>
       <div class="chips">
-        <span class="chip">Rust</span><span class="chip">49 connectors</span><span class="chip">~96× vs Meltano</span>
+        <span class="chip">Rust</span><span class="chip">66 connectors</span><span class="chip">~96× vs Meltano</span>
         <span class="chip">Effectively-once</span><span class="chip">Change-data-capture</span><span class="chip">Data contracts</span>
         <span class="chip">DuckDB SQL transform</span><span class="chip">HTTP control plane</span><span class="chip">OpenLineage</span><span class="chip">Connector SDK</span>
       </div>
       <div class="actions" style="margin-top:1.4rem">
-        <a class="btn primary" href="https://github.com/PawanSikawat/faucet-stream" target="_blank" rel="noopener">Repository ↗</a>
+        <a class="btn primary" href="https://github.com/faucet-hq/faucet-stream" target="_blank" rel="noopener">Repository ↗</a>
         <a class="btn" href="https://crates.io/crates/faucet-stream" target="_blank" rel="noopener">crates.io ↗</a>
-        <a class="btn" href="https://pawansikawat.github.io/faucet-stream/" target="_blank" rel="noopener">Docs ↗</a>
-        <a class="btn" href="https://github.com/PawanSikawat/faucet-stream/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks ↗</a>
+        <a class="btn" href="https://faucet-hq.github.io/faucet-stream/" target="_blank" rel="noopener">Docs ↗</a>
+        <a class="btn" href="https://github.com/faucet-hq/faucet-stream/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks ↗</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="eyebrow">GitHub activity</p>
+    <a href="https://github.com/PawanSikawat" target="_blank" rel="noopener" style="display:block" aria-label="Pawan Sikawat's GitHub profile">
+      <div class="card gh-graph">
+        <p class="gh-cap">Contributions · last 12 months</p>
+        <img src="https://ghchart.rshah.org/3b5bdb/PawanSikawat" alt="Pawan Sikawat's GitHub contribution graph over the last year" loading="lazy" />
+      </div>
+    </a>
+    <div class="gh-cards">
+      <a class="card" href="https://github.com/PawanSikawat" target="_blank" rel="noopener" aria-label="GitHub contribution streak">
+        <img src="https://streak-stats.demolab.com/?user=PawanSikawat&amp;hide_border=true&amp;background=00000000&amp;ring=3b5bdb&amp;fire=3b5bdb&amp;currStreakLabel=3b5bdb&amp;sideLabels=768390&amp;dates=768390&amp;currStreakNum=768390&amp;sideNums=768390&amp;stroke=768390" alt="GitHub contribution streak — current streak, longest streak, and total contributions" loading="lazy" />
+      </a>
+    </div>
+    <p class="gh-note">Live from GitHub — public contribution data.</p>
   </section>
 
   <section class="wrap reveal">
