@@ -754,7 +754,7 @@
     els.forEach(function (e) { io.observe(e); });
   })();
 
-  // Live crates.io download count for the project's core crate. Shows "NA" if
+  // Live crates.io download count for the project's core crate. Shows "N/A" if
   // the API is unreachable — never a fabricated value (it's advertised as live).
   (function () {
     var el = document.getElementById("crates-downloads");
@@ -768,8 +768,8 @@
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (d) {
         var n = d && d.crate && d.crate.downloads;
-        el.textContent = (typeof n === "number") ? fmt(n) : "NA";
+        el.textContent = (typeof n === "number") ? fmt(n) : "N/A";
       })
-      .catch(function () { el.textContent = "NA"; });
+      .catch(function () { el.textContent = "N/A"; });
   })();
 </script>
