@@ -17,46 +17,54 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # Production (main) is served from the site root.
-      - name: Checkout main (production)
-        uses: actions/checkout@v4
+      - name: Checkout production
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: main
           path: site
 
-      # Staging (dev) is served under /dev/. It's optional — if the branch
-      # doesn't exist yet, the whole /dev/ leg is skipped and only production
-      # is published.
-      - name: Detect dev branch
-        id: devcheck
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build production
         working-directory: site
         run: |
-          if git ls-remote --exit-code --heads origin dev >/dev/null 2>&1; then
+          npm ci
+          npm run build
+
+      - name: Detect staging branch
+        id: staging
+        working-directory: site
+        run: |
+          dev_ref=$(git ls-remote --heads origin refs/heads/dev)
+          if [[ -n "$dev_ref" ]]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Checkout dev (staging)
-        if: steps.devcheck.outputs.exists == 'true'
-        uses: actions/checkout@v4
+      - name: Checkout staging
+        if: steps.staging.outputs.exists == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: dev
           path: dev-src
 
-      - name: Stage dev under /dev
-        if: steps.devcheck.outputs.exists == 'true'
+      - name: Build and stage /dev
+        if: steps.staging.outputs.exists == 'true'
         run: |
-          mkdir -p site/dev
-          rsync -a --exclude='.git' --exclude='.github' dev-src/ site/dev/
+          mkdir -p site/dist/dev
+          if [[ -f dev-src/astro.config.mjs ]]; then
+            (cd dev-src && npm ci && PORTFOLIO_BASE=/dev npm run build)
+            rsync -a dev-src/dist/ site/dist/dev/
+          else
+            git -C dev-src archive HEAD | tar -x -C site/dist/dev --exclude=.github
+          fi
 
-      # Publish only the site tree — drop VCS/CI metadata from the root.
-      - name: Strip metadata
-        run: rm -rf site/.git site/.github
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
-          path: site
+          path: site/dist
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

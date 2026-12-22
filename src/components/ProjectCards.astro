@@ -1,0 +1,18 @@
+---
+import ProjectArt from "./ProjectArt.astro";
+import projects from "../data/projects.json";
+import { sitePath } from "../data/site";
+---
+<div class="card-grid project-grid">
+  {projects.map((project) => (
+    <a class="project-card" href={sitePath(project.href)}>
+      <ProjectArt kind={project.id} />
+      <div class="card-copy">
+        <span class="eyebrow">{project.role}</span>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <span class="text-button">{project.action} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  ))}
+</div>

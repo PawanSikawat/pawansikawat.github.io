@@ -1,0 +1,27 @@
+---
+import Portfolio from "../layouts/Portfolio.astro";
+import experience from "../data/experience.json";
+import { sitePath } from "../data/site";
+---
+<Portfolio title="Experience" active="experience">
+<main>
+  <header class="wrap page-hero"><h1>Experience</h1><p class="lede">Open-source engineering, data platforms, and the infrastructure that runs them.</p><div class="actions"><a class="button primary" href={sitePath("/resume/")}>View résumé <span aria-hidden="true">→</span></a></div></header>
+  <div class="wrap timeline">
+    {experience.map(({ employer, city, roles }) => (
+      <article class="position">
+        <div><h2>{employer}</h2><span class="stamp">{city}</span></div>
+        <div>
+          {roles.map(({ title, tenure, highlights }, index) => (
+            <section class:list={{ subrole: index > 0 }}>
+              <h3 class="role-title">{title}</h3>
+              <p class="tenure">{tenure}</p>
+              <ul>{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+            </section>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+  <section class="section" style="border:0"><div class="wrap"><h2>Education</h2><p style="margin-top:.75rem"><strong>Birla Institute of Technology and Science, Pilani</strong><br><span class="subtle">B.E. (Hons.) in Computer Science and Engineering · Aug 2017 — May 2021</span></p></div></section>
+</main>
+</Portfolio>

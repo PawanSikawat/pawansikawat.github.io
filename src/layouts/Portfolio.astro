@@ -1,0 +1,129 @@
+---
+import { name, description, github, linkedin, email, phone, sitePath } from "../data/site";
+import "../styles/portfolio.css";
+
+const { title, active, ats = false } = Astro.props;
+const navigation = [
+  { id: "home", label: "Home", path: "/" },
+  { id: "work", label: "Work", path: "/work/" },
+  { id: "experience", label: "Experience", path: "/experience/" },
+  { id: "credentials", label: "Credentials", path: "/credentials/" },
+  { id: "resume", label: "Résumé", path: "/resume/" },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title === "Home" ? name : `${title} · ${name}`}</title>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href={sitePath("/favicon.png")} type="image/png" sizes="64x64" />
+  <script is:inline>
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    let savedTheme;
+    try { savedTheme = localStorage.getItem("portfolio-theme"); } catch {}
+    document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemTheme;
+  </script>
+</head>
+<body>
+  {!ats && (
+    <header class="header"><div class="wrap header-inner">
+      <a class="identity" href={sitePath("/")}><img src={sitePath("/favicon.png")} width="29" height="29" alt="" />{name}</a>
+      <nav class="nav" aria-label="Main navigation">
+        {navigation.map((item) => <a href={sitePath(item.path)} aria-current={item.id === active ? "page" : undefined}>{item.label}</a>)}
+      </nav>
+      <div class="tools">
+        <button type="button" class="theme" aria-label="Toggle color theme">Dark</button>
+        <button type="button" class="button contact-open" aria-haspopup="dialog">Contact</button>
+        <button type="button" class="button menu-open" aria-haspopup="dialog">Menu</button>
+      </div>
+    </div></header>
+  )}
+  <slot />
+  {!ats && (
+    <>
+      <footer class="footer"><div class="wrap footer-inner">
+        <small>{name}</small>
+        <div class="footer-links"><a href={github}>GitHub ↗</a><a href={linkedin}>LinkedIn ↗</a><a href={sitePath("/resume/")}>Résumé</a><button type="button" class="text-button contact-open" aria-haspopup="dialog">Contact</button></div>
+      </div></footer>
+      <dialog id="mobile-menu" aria-labelledby="menu-title">
+        <div class="dialog-top"><h2 id="menu-title">Menu</h2><form method="dialog"><button class="close">Close</button></form></div>
+        <nav class="dialog-links" aria-label="Mobile navigation">
+          {navigation.map((item) => <a class="button" href={sitePath(item.path)} aria-current={item.id === active ? "page" : undefined}>{item.label}</a>)}
+          <button type="button" class="button contact-open" aria-haspopup="dialog">Contact</button>
+        </nav>
+      </dialog>
+      <dialog id="contact" aria-labelledby="contact-title">
+        <div class="dialog-top"><h2 id="contact-title">Get in touch</h2><form method="dialog"><button class="close">Close</button></form></div>
+        <div class="dialog-links"><a class="button" href={email}>Email</a><a class="button" href={phone}>Phone</a><a class="button" href={linkedin}>LinkedIn ↗</a></div>
+      </dialog>
+    </>
+  )}
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector(".theme");
+    function updateThemeLabel() {
+      if (theme) theme.textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
+    }
+    updateThemeLabel();
+    theme?.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      updateThemeLabel();
+      try { localStorage.setItem("portfolio-theme", next); } catch {}
+    });
+
+    const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");
+    const contact = document.querySelector<HTMLDialogElement>("#contact");
+    document.querySelector(".menu-open")?.addEventListener("click", () => menu?.showModal());
+    for (const button of document.querySelectorAll(".contact-open")) {
+      button.addEventListener("click", () => {
+        if (menu?.open) menu.close();
+        contact?.showModal();
+      });
+    }
+    document.querySelector(".print-button")?.addEventListener("click", () => window.print());
+
+    for (const image of document.querySelectorAll<HTMLImageElement>(".activity-frame img, img.cert-badge")) {
+      function updateImage() {
+        image.hidden = image.naturalWidth === 0;
+        const status = image.nextElementSibling;
+        if (status instanceof HTMLElement && status.hasAttribute("data-image-status")) {
+          status.hidden = !image.hidden;
+          status.textContent = status.dataset.imageStatus ?? "";
+        }
+      }
+      image.addEventListener("load", updateImage);
+      image.addEventListener("error", updateImage);
+      if (image.complete) updateImage();
+    }
+
+    const downloads = document.querySelector("[data-download-count]");
+    if (downloads) {
+      const status = document.createElement("span");
+      downloads.prepend(status);
+      status.textContent = "Loading download count… ";
+      fetch("https://crates.io/api/v1/crates/faucet-core", { signal: AbortSignal.timeout(8000) })
+        .then((response) => {
+          if (!response.ok) throw new Error("crates.io request failed");
+          return response.json();
+        })
+        .then(({ crate }) => {
+          const count = crate?.downloads;
+          status.textContent = Number.isSafeInteger(count) && count >= 0
+            ? count === 0 ? "No downloads reported. " : `${new Intl.NumberFormat("en").format(count)} downloads for `
+            : "Download count unavailable. ";
+          const link = downloads.querySelector("a");
+          if (link) link.textContent = "faucet-core ↗";
+        })
+        .catch(() => {
+          status.textContent = "Download count unavailable. ";
+          const link = downloads.querySelector("a");
+          if (link) link.textContent = "faucet-core ↗";
+        });
+    }
+  </script>
+</body>
+</html>

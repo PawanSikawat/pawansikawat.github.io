@@ -1,0 +1,10 @@
+---
+import Portfolio from "../../layouts/Portfolio.astro";
+import ResumePaper from "../../components/ResumePaper.astro";
+import { sitePath } from "../../data/site";
+---
+<Portfolio title="ATS and print view" active="resume" ats>
+<main class="ats-shell"><div class="ats-toolbar"><a href={sitePath("/resume/")}>← Back to résumé</a><div class="actions"><button class="theme" aria-label="Toggle color theme" type="button">Dark</button><button type="button" class="button primary print-button">Print or save as PDF</button></div></div>
+  <ResumePaper ats />
+</main>
+</Portfolio>

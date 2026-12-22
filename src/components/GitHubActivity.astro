@@ -1,0 +1,14 @@
+---
+import { github } from "../data/site";
+
+const graph = "https://ghchart.rshah.org/3b5bdb/PawanSikawat";
+const streak = "https://streak-stats.demolab.com/?user=PawanSikawat&hide_border=true&background=00000000&ring=3b5bdb&fire=3b5bdb&currStreakLabel=3b5bdb&sideLabels=768390&dates=768390&currStreakNum=768390&sideNums=768390&stroke=768390";
+---
+<section class="section" id="gh-activity"><div class="wrap">
+  <div class="section-head"><h2>GitHub activity</h2><a class="text-button" href={github}>GitHub profile ↗</a></div>
+  <div class="activity-frame">
+    <div class="activity-title"><strong>Public contributions</strong><span>Last 12 months</span></div>
+    <a href={github} aria-label="View Pawan Sikawat’s GitHub activity"><img src={graph} alt="GitHub contribution graph over the last year" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="GitHub activity is unavailable. Visit the GitHub profile for recent contributions." hidden></span></a>
+    <a href={github} aria-label="View Pawan Sikawat’s GitHub contribution streak"><img src={streak} alt="GitHub contribution streak and total contributions" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="The contribution streak is unavailable." hidden></span></a>
+  </div>
+</div></section>
