@@ -1,7 +1,8 @@
 ---
 import experience from "../data/experience.json";
 import credentialsData from "../data/credentials.json";
-import { name, email, phone, github, githubHandle, linkedin } from "../data/site";
+import { name } from "../data/site";
+import ResumeContact from "./ResumeContact.astro";
 
 const { ats = false } = Astro.props;
 const NameHeading = ats ? "h1" : "h2";
@@ -9,13 +10,8 @@ const SectionHeading = ats ? "h2" : "h3";
 const credentials = credentialsData.filter((credential) => credential.resumeTitle);
 ---
 <article class:list={["resume-paper", { "ats-paper": ats }]}>
-  <NameHeading>{name}</NameHeading>
-  <p class="resume-contact">
-    <a href={phone}>8003522534</a>{" · "}
-    <a href={email}>{email.slice(7)}</a>{" · "}
-    <a href={github}>{githubHandle}</a>{" · "}
-    <a href={linkedin}>pawan-sikawat</a>
-  </p>
+  <NameHeading class="resume-name">{name}</NameHeading>
+  <ResumeContact />
 
   <SectionHeading class="resume-heading">Education</SectionHeading>
   <p class="resume-role"><strong>Birla Institute of Technology and Science, Pilani</strong> · Pilani, India<br />
@@ -46,7 +42,7 @@ const credentials = credentialsData.filter((credential) => credential.resumeTitl
     </span>
   </p>
   <ul>
-    <li>Built and maintain an open-source Rust ETL engine with 76 connectors; achieved ~10x higher throughput and ~20x lower peak memory than Meltano in reproducible 1M-row PostgreSQL-to-PostgreSQL benchmarks.</li>
+    <li>Built and maintain an open-source Rust ETL engine with 79 connectors. Reached 1.02M rows per second on a reproducible 1M-row move from CSV to JSONL on an Apple M4 Pro.</li>
     <li>Engineered production-grade data governance and replication, including in-flight PII masking, data quality assertions, schema contracts, CDC, incremental replication, resumable execution, and dead-letter queues.</li>
     <li>Built an embeddable, multi-tenant data platform with scheduling, approval workflows, usage budgets, observability, and MCP integration for AI-agent-driven pipeline operations.</li>
   </ul>
