@@ -16,8 +16,8 @@ import ProjectArt from "../../components/ProjectArt.astro";
     <article class="story">
       <section><h2>Reliable movement from one config</h2><p>Teams need to move data between files, APIs, and databases while preserving data quality and recovery behavior. Faucet puts connectors, write modes, and governance in a declarative pipeline.</p></section>
       <section><h2>Engine and control plane</h2><p>The native CLI can run a pipeline, while a typed Rust library supports embedding. Incremental replication, change data capture, and resumable execution let workflows continue after interruptions.</p><p>In-flight masking, data quality checks, schema contracts, and dead-letter queues handle sensitive or invalid records. The multi-tenant control plane supports scheduling, approvals, budgets, and observability.</p></section>
-      <section id="benchmarks"><h2>What the benchmark measured</h2><p>The CSV-to-JSONL benchmark moved 1 million seeded rows on an Apple M4 Pro. Throughput and peak memory are medians from five timed runs.</p><table class="results">
-      <caption>1 million rows · CSV to JSONL · Apple M4 Pro</caption>
+      <section id="benchmarks"><h2>What the benchmark measured</h2><p>The CSV-to-JSONL benchmark moved 1 million seeded rows. Throughput and peak memory are medians from five timed runs.</p><table class="results">
+      <caption>1 million rows · CSV to JSONL</caption>
       <thead><tr><th scope="col">Measurement</th><th scope="col">Faucet</th></tr></thead>
       <tbody><tr><th scope="row">Throughput</th><td>1.02M rows/sec</td></tr><tr><th scope="row">Wall time</th><td>0.976 s</td></tr><tr><th scope="row">Median peak memory</th><td>18.28 MiB</td></tr></tbody>
     </table><p>A separate 1M-row PostgreSQL-to-PostgreSQL comparison measured about <strong>22× Meltano’s throughput</strong> and about <strong>one-twelfth of its peak memory</strong>.</p><a href="https://github.com/faucet-hq/faucet-stream/blob/main/BENCHMARKS.md">Benchmark report and reproduction steps ↗</a></section>
