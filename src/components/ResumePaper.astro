@@ -1,7 +1,7 @@
 ---
 import experience from "../data/experience.json";
 import credentialsData from "../data/credentials.json";
-import { name, email, phone, github, linkedin } from "../data/site";
+import { name, email, phone, github, githubHandle, linkedin } from "../data/site";
 
 const { ats = false } = Astro.props;
 const NameHeading = ats ? "h1" : "h2";
@@ -13,7 +13,7 @@ const credentials = credentialsData.filter((credential) => credential.resumeTitl
   <p class="resume-contact">
     <a href={phone}>8003522534</a>{" · "}
     <a href={email}>{email.slice(7)}</a>{" · "}
-    <a href={github}>pecsorabs</a>{" · "}
+    <a href={github}>{githubHandle}</a>{" · "}
     <a href={linkedin}>pawan-sikawat</a>
   </p>
 
@@ -37,10 +37,12 @@ const credentials = credentialsData.filter((credential) => credential.resumeTitl
   ))}
 
   <SectionHeading class="resume-heading">Open Source Projects</SectionHeading>
-  <p class="resume-role">
-    <strong><a href="https://github.com/faucet-hq/faucet-stream">faucet-stream</a></strong> · Creator &amp; Maintainer ·
-    <a href="https://faucet-hq.github.io/">Website</a> ·
-    <a href="https://faucet-hq.github.io/faucet-stream/">Documentation</a>
+  <p class="resume-role resume-project">
+    <span><strong><a href="https://github.com/faucet-hq/faucet-stream">faucet-stream</a></strong> · Creator &amp; Maintainer</span>
+    <span class="resume-project-links">
+      <a href="https://faucet-hq.github.io/">Website</a>
+      <a href="https://faucet-hq.github.io/faucet-stream/">Documentation</a>
+    </span>
   </p>
   <ul>
     <li>Built and maintain an open-source Rust ETL engine with 76 connectors; achieved ~10x higher throughput and ~20x lower peak memory than Meltano in reproducible 1M-row PostgreSQL-to-PostgreSQL benchmarks.</li>
