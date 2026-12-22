@@ -11,11 +11,11 @@ import { sitePath } from "../data/site";
       <article class="position">
         <div><h2>{employer}</h2><span class="stamp">{city}</span></div>
         <div>
-          {roles.map(({ title, tenure, highlights }, index) => (
+          {roles.map(({ title, tenure, highlights, portfolioHighlights = [] }, index) => (
             <section class:list={{ subrole: index > 0 }}>
               <h3 class="role-title">{title}</h3>
               <p class="tenure">{tenure}</p>
-              <ul>{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+              <ul>{[...highlights, ...portfolioHighlights].map((highlight) => <li>{highlight}</li>)}</ul>
             </section>
           ))}
         </div>

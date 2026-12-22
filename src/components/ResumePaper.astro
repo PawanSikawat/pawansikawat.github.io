@@ -6,24 +6,60 @@ import { name, email, phone, github, linkedin } from "../data/site";
 const { ats = false } = Astro.props;
 const NameHeading = ats ? "h1" : "h2";
 const SectionHeading = ats ? "h2" : "h3";
-const credentials = [...credentialsData].sort((a, b) => a.resumeOrder - b.resumeOrder);
+const credentials = credentialsData.filter((credential) => credential.resumeTitle);
 ---
 <article class:list={["resume-paper", { "ats-paper": ats }]}>
-   <NameHeading>{name}</NameHeading><p class="resume-title">Senior Software Engineer · Apache Airflow and data platforms</p><p class="subtle">Hyderabad, India{ats && <> · <a href={email}>{email.slice(7)}</a> · <a href={phone}>+91 80035 22534</a> · <a href={github}>GitHub</a> · <a href={linkedin}>LinkedIn</a></>}</p>
-   <SectionHeading class="resume-heading">Experience</SectionHeading>
-   {experience.map(({ employer, city, roles }) => roles.map(({ title, tenure, highlights }) => (
-     <>
-       <p class="resume-role"><strong>{employer}</strong> · {title}<br /><span class="resume-date">{tenure} · {city}</span></p>
-       <ul><li>{highlights[0]}</li></ul>
-     </>
-   )))}
+  <NameHeading>{name}</NameHeading>
+  <p class="resume-contact">
+    <a href={phone}>8003522534</a>{" · "}
+    <a href={email}>{email.slice(7)}</a>{" · "}
+    <a href={github}>pecsorabs</a>{" · "}
+    <a href={linkedin}>pawan-sikawat</a>
+  </p>
 
-   <SectionHeading class="resume-heading">Open source</SectionHeading>
-   <p><strong>faucet-stream</strong> · Creator and maintainer. A Rust ETL engine with 79 connectors and a multi-tenant control plane. 1.02M rows/sec on a reproducible 1M-row move from CSV to JSONL.</p>
-   <SectionHeading class="resume-heading">Education</SectionHeading>
-   <p><strong>Birla Institute of Technology and Science, Pilani</strong><br>B.E. (Hons.) in Computer Science and Engineering · 2017–2021</p>
-   <SectionHeading class="resume-heading">Skills</SectionHeading>
-   <p><strong>Languages:</strong> Python, Java, Rust, Go, C++, C<br><strong>Data:</strong> Airflow, dbt, Temporal, Meltano<br><strong>Infrastructure:</strong> AWS, GCP, Kubernetes, Argo CD, Helm, Docker, Terraform, Pulumi, CloudFormation, GitHub Actions</p>
-   <SectionHeading class="resume-heading">Certifications</SectionHeading>
-   <ul>{credentials.map(({ shortTitle, issued }) => <li>{shortTitle} · {issued}</li>)}</ul>
- </article>
+  <SectionHeading class="resume-heading">Education</SectionHeading>
+  <p class="resume-role"><strong>Birla Institute of Technology and Science, Pilani</strong> · Pilani, India<br />
+    B.E. (Hons.) in Computer Science and Engineering<br />
+    <span class="resume-date">Aug 2017 – May 2021</span>
+  </p>
+
+  <SectionHeading class="resume-heading">Work Experience</SectionHeading>
+  {experience.map(({ employer, city, roles }) => (
+    <section class="resume-employer">
+      <p class="resume-employer-name"><strong>{employer}</strong> · {city}</p>
+      {roles.map(({ title, tenure, highlights }) => (
+        <>
+          <p class="resume-role">{title} · <span class="resume-date">{tenure}</span></p>
+          <ul>{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+        </>
+      ))}
+    </section>
+  ))}
+
+  <SectionHeading class="resume-heading">Open Source Projects</SectionHeading>
+  <p class="resume-role">
+    <strong><a href="https://github.com/faucet-hq/faucet-stream">faucet-stream</a></strong> · Creator &amp; Maintainer ·
+    <a href="https://faucet-hq.github.io/">Website</a> ·
+    <a href="https://faucet-hq.github.io/faucet-stream/">Documentation</a>
+  </p>
+  <ul>
+    <li>Built and maintain an open-source Rust ETL engine with 76 connectors; achieved ~10x higher throughput and ~20x lower peak memory than Meltano in reproducible 1M-row PostgreSQL-to-PostgreSQL benchmarks.</li>
+    <li>Engineered production-grade data governance and replication, including in-flight PII masking, data quality assertions, schema contracts, CDC, incremental replication, resumable execution, and dead-letter queues.</li>
+    <li>Built an embeddable, multi-tenant data platform with scheduling, approval workflows, usage budgets, observability, and MCP integration for AI-agent-driven pipeline operations.</li>
+  </ul>
+
+  <SectionHeading class="resume-heading">Certifications &amp; Licenses</SectionHeading>
+  <ul>
+    {credentials.map(({ resumeTitle, issuer, issued, link }) => (
+      <li><a href={link}>{resumeTitle}</a> · {issuer} · {issued}</li>
+    ))}
+  </ul>
+
+  <SectionHeading class="resume-heading">Skills</SectionHeading>
+  <p><strong>Programming:</strong> Python, Java, Rust, Golang, C++, C<br />
+    <strong>DevOps:</strong> AWS, GCP, Kubernetes, ArgoCD, Helm, Docker, Terraform, Pulumi, CFT, GitHub Actions<br />
+    <strong>Data:</strong> Airflow, dbt, Temporal, Meltano
+  </p>
+
+  <p class="resume-date"><time datetime="2026-12-06">December 6, 2026</time></p>
+</article>

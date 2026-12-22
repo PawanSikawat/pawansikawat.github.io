@@ -7,7 +7,7 @@
         "title": "Senior Software Engineer · OSS",
         "tenure": "Nov 2026 — Present",
         "highlights": [
-          "Contributing to Apache Airflow’s AIP-72 and building Task SDK support for Java, Go, and Rust."
+          "As part of the OSS Team for Apache Airflow, I am developing on AIP-72 to build Task SDK support for Airflow in Java, Golang and Rust."
         ]
       }
     ]
@@ -20,10 +20,10 @@
         "title": "Senior Software Engineer · Data Platform",
         "tenure": "Jan 2025 — Nov 2026",
         "highlights": [
-          "Designed a config-driven platform spanning 150+ integrated systems. New integrations went from weeks of work to four or five config entries.",
-          "Added parallel ingestion to reduce sync times by up to 90% and improved NetSuite and HubSpot syncs by a further 50% or more.",
-          "Migrated 15+ Meltano taps and self-hosted dbt pipelines from Airflow orchestration to Temporal. Reliability reached 99.9% and costs fell 70%.",
-          "Built a Catalogue service for sub-second discovery of access-scoped schemas, tables, and other objects."
+          "Architected a config-driven backend platform spanning 150+ integrated systems, reducing new system onboarding from weeks to 4-5 configurations through standardized authentication, authorization, and fetch orchestration.",
+          "Introduced parallel sync across independent objects, reducing sync times by up to 90%; further optimized NetSuite and HubSpot integrations for an additional 50%+ reduction.",
+          "Led migration of 15+ Python-based Meltano taps and self-hosted dbt pipelines, re-platforming orchestration from Airflow to Temporal for durable execution, improving reliability to 99.9% and reducing costs by 70%.",
+          "Designed a generic Catalogue service providing filterable, access-scoped schemas, tables, and objects across connected systems in sub-second query times, powering user-facing data discovery flows."
         ]
       }
     ]
@@ -36,17 +36,16 @@
         "title": "Senior Software Engineer · Platform & Infrastructure",
         "tenure": "Oct 2023 — Jan 2025",
         "highlights": [
-          "Extended product deployment to Google Cloud, unlocking 15 new customers and $12M in ARR.",
-          "Containerized Mapsor on Kubernetes, cutting operational overhead by 50% or more and improving uptime by 15%.",
-          "Automated multi-region AWS provisioning, reducing setup from one week to under 20 minutes."
+          "Extended product deployment to Google Cloud (GCP), unlocking 15 new customers and $12M in ARR.",
+          "Containerized the legacy Mapsor asset-processing service on Kubernetes with redesigned APIs and OpenTelemetry, cutting operational overhead by 50%+ and improving uptime by 15%.",
+          "Automated multi-region AWS provisioning with an 80+ resource CloudFormation template, reducing setup from one week to under 20 minutes; secured networking using AWS Network Firewall and VPC Endpoints."
         ]
       },
       {
         "title": "Software Engineer · Platform & Infrastructure",
         "tenure": "Dec 2022 — Sep 2023",
         "highlights": [
-          "Built a Kubernetes and SOPS secrets delivery service across 12 applications.",
-          "Developed an infrastructure lifecycle service that reclaimed $3M in cloud spend and reduced manual effort by 75% or more."
+          "Built a Kubernetes CRD-based secrets delivery service using SOPS for 50+ secrets across 12 applications, resolving nearly 60% of security tickets; developed an infrastructure lifecycle service that reclaimed idle resources, saving $3M in cloud spend and reducing manual effort by 75%+."
         ]
       }
     ]
@@ -59,7 +58,9 @@
         "title": "Software Engineer II · Data Platform",
         "tenure": "Jun 2021 — Dec 2022",
         "highlights": [
-          "Moved seven retailer integrations to asynchronous ingestion. Ingestion time fell by more than 95%, and onboarding went from days to hours.",
+          "Re-architected ingestion across 7 retailers from synchronous to asynchronous APIs, reducing ingestion time by 95%+ and resource usage by 90%+, while cutting onboarding from days to hours."
+        ],
+        "portfolioHighlights": [
           "Built Airflow pipelines and a Spring Boot authentication service, helping pipeline uptime reach 99.999%."
         ]
       }
