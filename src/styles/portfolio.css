@@ -176,7 +176,7 @@ strong { font-weight: 700; }
 .resume-paper li + li { margin-top: .3rem; }
 .resume-paper .resume-role { margin: .72rem 0 .18rem; }
 .resume-project { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
-.resume-project-links { display: inline-flex; gap: .85rem; }
+.resume-project-links { display: inline-flex; gap: .45rem; }
 .resume-paper .resume-date { color: var(--quiet); font-size: .78rem; }
 .resume-rail { border-top: 2px solid var(--line); padding-top: .9rem; color: var(--quiet); font-size: .9rem; }
 .resume-rail h2 { font: 700 .95rem var(--sans); color: var(--ink); letter-spacing: 0; }
