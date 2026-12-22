@@ -1,0 +1,22 @@
+---
+import Portfolio from "../../layouts/Portfolio.astro";
+import { sitePath } from "../../data/site";
+import ProjectArt from "../../components/ProjectArt.astro";
+---
+<Portfolio title="Hangar" active="work">
+<main>
+  <header class="wrap case-hero"><div>
+    <a class="back" href={sitePath("/work/")}>← All work</a><span class="eyebrow">Open-source project</span>
+    <h1>Hangar</h1><p class="lede">A local-first control plane for recurring AI agent work on macOS and Linux.</p>
+    <div class="actions"><a class="button primary" href="https://github.com/PawanSikawat/hangar">Repository ↗</a><a class="button" href="https://github.com/PawanSikawat/hangar/blob/main/docs/getting-started.md">Getting started ↗</a></div>
+  </div><ProjectArt kind="hangar" /></header>
+  <div class="wrap case-content">
+    <aside><dl class="context"><dt>Role</dt><dd>Creator</dd><dt>Platforms</dt><dd>macOS and Linux</dd><dt>Tools</dt><dd>Claude Code, Codex, Antigravity</dd></dl></aside>
+    <article class="story">
+      <section><h2>Recurring work with human review</h2><p>I built Hangar to schedule recurring tasks with the AI tools I already used. A run can collect findings and draft a reply or update. Drafts appear in an inbox where I can review, edit, approve, or reject them.</p></section>
+      <section><h2>Local definitions and run history</h2><p>Each automation has a plain-file definition that describes its trigger, steps, and permissions. Run history, costs, and review decisions stay on the machine running Hangar, so I can see what each run did and how the automation changed over time.</p></section>
+      <section><h2>Installation</h2><p>Hangar v0.1.0 ships builds for Apple silicon Macs, Intel Macs, and Linux x86_64. The Linux build uses Ubuntu 22.04. One install command selects the right build for your machine.</p><a href="https://github.com/PawanSikawat/hangar/blob/main/docs/getting-started.md#install">Installation instructions ↗</a></section>
+    </article>
+  </div>
+</main>
+</Portfolio>

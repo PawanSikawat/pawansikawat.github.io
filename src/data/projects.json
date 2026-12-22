@@ -1,0 +1,26 @@
+[
+  {
+    "id": "faucet",
+    "role": "Creator and maintainer",
+    "title": "faucet-stream",
+    "description": "A config-driven Rust engine for moving data, with 79 connectors and governance built in.",
+    "action": "Read the case study",
+    "href": "/work/faucet-stream/"
+  },
+  {
+    "id": "airflow",
+    "role": "Open-source engineering at Astronomer",
+    "title": "Apache Airflow",
+    "description": "Contributing to AIP-72 and developing Task SDK support for Java, Go, and Rust.",
+    "action": "See the work",
+    "href": "/work/airflow/"
+  },
+  {
+    "id": "hangar",
+    "role": "Creator",
+    "title": "Hangar",
+    "description": "Schedule AI agent runs and review their drafts on macOS and Linux.",
+    "action": "Read the case study",
+    "href": "/work/hangar/"
+  }
+]

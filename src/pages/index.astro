@@ -1,0 +1,35 @@
+---
+import Portfolio from "../layouts/Portfolio.astro";
+import { sitePath } from "../data/site";
+import ProjectCards from "../components/ProjectCards.astro";
+import GitHubActivity from "../components/GitHubActivity.astro";
+---
+<Portfolio title="Home" active="home">
+<main>
+  <div class="wrap hero">
+    <div class="hero-intro">
+      <h1>Pawan Sikawat</h1>
+      <p class="role">Senior Software Engineer at Astronomer · Apache Airflow open-source team · Hyderabad, India</p>
+      <p class="hero-lede">I build <em>config-driven data platforms</em> — and the infrastructure that keeps them fast, durable, and cheap.</p>
+      <div class="actions"><a href={sitePath("/work/")} class="button primary">Explore my work <span aria-hidden="true">→</span></a><a href={sitePath("/resume/")} class="button">View résumé</a></div>
+    </div>
+    <aside class="current-work" aria-labelledby="current-title">
+      <span class="eyebrow">Current work</span><h2 id="current-title">Apache Airflow</h2><p>Building Task SDK support for Java, Go, and Rust as part of AIP-72.</p>
+      <a class="text-button" href={sitePath("/work/airflow/")}>See my Airflow work <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>Selected work</h2><a class="text-button" href={sitePath("/work/")}>All work <span aria-hidden="true">→</span></a></div>
+    <ProjectCards />
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>Platform engineering in practice</h2><a class="text-button" href={sitePath("/experience/")}>Experience <span aria-hidden="true">→</span></a></div>
+    <dl class="impact">
+      <div><dt>150+</dt><dd>systems integrated on Drivetrain’s config-driven data platform</dd></div>
+      <div><dt>Up to 90%</dt><dd>shorter syncs through parallel ingestion at Drivetrain</dd></div>
+      <div><dt>99.999%</dt><dd>pipeline uptime at CommerceIQ</dd></div>
+    </dl>
+  </div></section>
+  <GitHubActivity />
+</main>
+</Portfolio>

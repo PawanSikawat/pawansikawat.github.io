@@ -1,0 +1,21 @@
+---
+import Portfolio from "../../layouts/Portfolio.astro";
+import { sitePath } from "../../data/site";
+import ProjectArt from "../../components/ProjectArt.astro";
+---
+<Portfolio title="Apache Airflow" active="work">
+<main>
+  <header class="wrap case-hero"><div>
+    <a class="back" href={sitePath("/work/")}>← All work</a><span class="eyebrow">Apache Airflow open-source team</span>
+    <h1>Apache Airflow</h1><p class="lede">Building Task SDK support for Java, Go, and Rust as part of AIP-72.</p>
+    <div class="actions"><a class="button primary" href="https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/311626182/AIP-72%2BTask%2BExecution%2BInterface%2Baka%2BTask%2BSDK">Read AIP-72 ↗</a><a class="button" href="https://airflow.apache.org/">Apache Airflow ↗</a></div>
+  </div><ProjectArt kind="airflow" /></header>
+  <div class="wrap case-content">
+    <aside><dl class="context"><dt>Team</dt><dd>Astronomer open source</dd><dt>Role</dt><dd>Senior Software Engineer</dd><dt>Period</dt><dd>Nov 2026 — Present</dd></dl></aside>
+    <article class="story">
+      <section><h2>Work in progress</h2><p>I’m contributing to Apache Airflow’s Task SDK work. My focus is building support for tasks written in Java, Go, and Rust.</p></section>
+      <section><h2>Follow the proposal</h2><p>AIP-72 is the public proposal behind the work. It provides context for the Task SDK effort and the design discussions around it.</p><a href="https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/311626182/AIP-72%2BTask%2BExecution%2BInterface%2Baka%2BTask%2BSDK">AIP-72 proposal ↗</a></section>
+    </article>
+  </div>
+</main>
+</Portfolio>

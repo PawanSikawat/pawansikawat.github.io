@@ -1,0 +1,29 @@
+---
+import experience from "../data/experience.json";
+import credentialsData from "../data/credentials.json";
+import { name, email, phone, github, linkedin } from "../data/site";
+
+const { ats = false } = Astro.props;
+const NameHeading = ats ? "h1" : "h2";
+const SectionHeading = ats ? "h2" : "h3";
+const credentials = [...credentialsData].sort((a, b) => a.resumeOrder - b.resumeOrder);
+---
+<article class:list={["resume-paper", { "ats-paper": ats }]}>
+   <NameHeading>{name}</NameHeading><p class="resume-title">Senior Software Engineer · Apache Airflow and data platforms</p><p class="subtle">Hyderabad, India{ats && <> · <a href={email}>{email.slice(7)}</a> · <a href={phone}>+91 80035 22534</a> · <a href={github}>GitHub</a> · <a href={linkedin}>LinkedIn</a></>}</p>
+   <SectionHeading class="resume-heading">Experience</SectionHeading>
+   {experience.map(({ employer, city, roles }) => roles.map(({ title, tenure, highlights }) => (
+     <>
+       <p class="resume-role"><strong>{employer}</strong> · {title}<br /><span class="resume-date">{tenure} · {city}</span></p>
+       <ul><li>{highlights[0]}</li></ul>
+     </>
+   )))}
+
+   <SectionHeading class="resume-heading">Open source</SectionHeading>
+   <p><strong>faucet-stream</strong> · Creator and maintainer. A Rust ETL engine with 79 connectors and a multi-tenant control plane. 1.02M rows/sec on a reproducible 1M-row move from CSV to JSONL.</p>
+   <SectionHeading class="resume-heading">Education</SectionHeading>
+   <p><strong>Birla Institute of Technology and Science, Pilani</strong><br>B.E. (Hons.) in Computer Science and Engineering · 2017–2021</p>
+   <SectionHeading class="resume-heading">Skills</SectionHeading>
+   <p><strong>Languages:</strong> Python, Java, Rust, Go, C++, C<br><strong>Data:</strong> Airflow, dbt, Temporal, Meltano<br><strong>Infrastructure:</strong> AWS, GCP, Kubernetes, Argo CD, Helm, Docker, Terraform, Pulumi, CloudFormation, GitHub Actions</p>
+   <SectionHeading class="resume-heading">Certifications</SectionHeading>
+   <ul>{credentials.map(({ shortTitle, issued }) => <li>{shortTitle} · {issued}</li>)}</ul>
+ </article>

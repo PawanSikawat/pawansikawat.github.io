@@ -1,0 +1,24 @@
+---
+const { kind } = Astro.props;
+---
+{kind === "faucet" && (
+<div class="project-art">
+      <span class="art-label">CSV → JSONL benchmark</span>
+      <div class="art-number">1.02M <small>rows/sec</small></div>
+      <div class="flow" aria-hidden="true"><span>CSV</span><span class="arrow">→</span><span>Faucet</span><span class="arrow">→</span><span>JSONL</span></div>
+    </div>
+)}
+{kind === "airflow" && (
+<div class="project-art airflow">
+      <span class="art-label">Apache Airflow · AIP-72</span>
+      <div class="sdk-label">Task SDKs</div>
+      <div class="sdk-flow" aria-label="Languages"><span>Java</span><span>Go</span><span>Rust</span></div>
+    </div>
+)}
+{kind === "hangar" && (
+<div class="project-art hangar">
+      <span class="art-label">Local-first automation</span>
+      <div class="sdk-label">Human approval</div>
+      <div class="flow" aria-hidden="true"><span>Run</span><span class="arrow">→</span><span>Draft</span><span class="arrow">→</span><span>Review</span></div>
+    </div>
+)}

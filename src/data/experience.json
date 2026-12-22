@@ -1,0 +1,68 @@
+[
+  {
+    "employer": "Astronomer",
+    "city": "Hyderabad, India",
+    "roles": [
+      {
+        "title": "Senior Software Engineer · OSS",
+        "tenure": "Nov 2026 — Present",
+        "highlights": [
+          "Contributing to Apache Airflow’s AIP-72 and building Task SDK support for Java, Go, and Rust."
+        ]
+      }
+    ]
+  },
+  {
+    "employer": "Drivetrain",
+    "city": "Bangalore, India",
+    "roles": [
+      {
+        "title": "Senior Software Engineer · Data Platform",
+        "tenure": "Jan 2025 — Nov 2026",
+        "highlights": [
+          "Designed a config-driven platform spanning 150+ integrated systems. New integrations went from weeks of work to four or five config entries.",
+          "Added parallel ingestion to reduce sync times by up to 90% and improved NetSuite and HubSpot syncs by a further 50% or more.",
+          "Migrated 15+ Meltano taps and self-hosted dbt pipelines from Airflow orchestration to Temporal. Reliability reached 99.9% and costs fell 70%.",
+          "Built a Catalogue service for sub-second discovery of access-scoped schemas, tables, and other objects."
+        ]
+      }
+    ]
+  },
+  {
+    "employer": "Amagi Media Labs",
+    "city": "Bangalore, India",
+    "roles": [
+      {
+        "title": "Senior Software Engineer · Platform & Infrastructure",
+        "tenure": "Oct 2023 — Jan 2025",
+        "highlights": [
+          "Extended product deployment to Google Cloud, unlocking 15 new customers and $12M in ARR.",
+          "Containerized Mapsor on Kubernetes, cutting operational overhead by 50% or more and improving uptime by 15%.",
+          "Automated multi-region AWS provisioning, reducing setup from one week to under 20 minutes."
+        ]
+      },
+      {
+        "title": "Software Engineer · Platform & Infrastructure",
+        "tenure": "Dec 2022 — Sep 2023",
+        "highlights": [
+          "Built a Kubernetes and SOPS secrets delivery service across 12 applications.",
+          "Developed an infrastructure lifecycle service that reclaimed $3M in cloud spend and reduced manual effort by 75% or more."
+        ]
+      }
+    ]
+  },
+  {
+    "employer": "CommerceIQ",
+    "city": "Bangalore, India",
+    "roles": [
+      {
+        "title": "Software Engineer II · Data Platform",
+        "tenure": "Jun 2021 — Dec 2022",
+        "highlights": [
+          "Moved seven retailer integrations to asynchronous ingestion. Ingestion time fell by more than 95%, and onboarding went from days to hours.",
+          "Built Airflow pipelines and a Spring Boot authentication service, helping pipeline uptime reach 99.999%."
+        ]
+      }
+    ]
+  }
+]
