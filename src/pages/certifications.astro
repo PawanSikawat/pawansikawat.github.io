@@ -10,16 +10,16 @@ const filters = [
   { id: "devops", label: "DevOps" },
 ];
 ---
-<Portfolio title="Credentials" active="credentials">
+<Portfolio title="Certifications" active="certifications">
 <main>
-  <header class="wrap page-hero"><h1>Credentials</h1><p class="lede">Certifications and their issuer verification links.</p></header>
+  <header class="wrap page-hero"><h1>Certifications</h1><p class="lede">Certifications and their issuer verification links.</p></header>
   <div class="wrap credential-controls" data-credential-controls hidden>
-    <div class="credential-filters" role="group" aria-label="Filter credentials by category">
+    <div class="credential-filters" role="group" aria-label="Filter certifications by category">
       {filters.map(({ id, label }) => (
         <button type="button" class="button" value={id} data-category-filter aria-controls="credentials-list" aria-pressed={id === "all"}>{label}</button>
       ))}
     </div>
-    <p class="subtle credential-count" role="status">{allCredentials.length} credentials</p>
+    <p class="subtle credential-count" role="status">{allCredentials.length} certifications</p>
   </div>
   <div class="wrap timeline credential-list" id="credentials-list">
     {Object.entries(groups).map(([issuer, credentials]) => (
@@ -35,7 +35,7 @@ const filters = [
                   <p class="subtle">Issued {issued}</p>
                 </div>
               </div>
-              {link && <a class="text-button" href={link} aria-label={`View credential for ${title}`}>View credential <span aria-hidden="true">↗</span></a>}
+              {link && <a class="text-button" href={link} aria-label={`Verify certification for ${title}`}>Verify certification <span aria-hidden="true">↗</span></a>}
             </li>
           ))}
         </ul>
@@ -66,7 +66,7 @@ const filters = [
           total += visible;
         }
         for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
-        count.textContent = total === 1 ? "1 credential" : `${total} credentials`;
+        count.textContent = total === 1 ? "1 certification" : `${total} certifications`;
       });
     }
     controls.hidden = false;
