@@ -1,0 +1,74 @@
+---
+import Portfolio from "../layouts/Portfolio.astro";
+import allCredentials from "../data/credentials.json";
+import { sitePath } from "../data/site";
+const groups = Object.groupBy(allCredentials, (credential) => credential.issuer);
+const filters = [
+  { id: "all", label: "All" },
+  { id: "data-engineering", label: "Data Engineering" },
+  { id: "software-engineering", label: "Software Engineering" },
+  { id: "devops", label: "DevOps" },
+];
+---
+<Portfolio title="Certifications" active="certifications">
+<main>
+  <header class="wrap page-hero"><h1>Certifications</h1><p class="lede">Certifications and their issuer verification links.</p></header>
+  <div class="wrap credential-controls" data-credential-controls hidden>
+    <div class="credential-filters" role="group" aria-label="Filter certifications by category">
+      {filters.map(({ id, label }) => (
+        <button type="button" class="button" value={id} data-category-filter aria-controls="credentials-list" aria-pressed={id === "all"}>{label}</button>
+      ))}
+    </div>
+    <p class="subtle credential-count" role="status">{allCredentials.length} certifications</p>
+  </div>
+  <div class="wrap timeline credential-list" id="credentials-list">
+    {Object.entries(groups).map(([issuer, credentials]) => (
+      <section class="position">
+        <h2>{issuer}</h2>
+        <ul>
+          {credentials.map(({ title, issued, link, image, categories }) => (
+            <li data-categories={categories.join(" ")}>
+              <div class="credential-entry">
+                {image && <img class="cert-badge" src={image.startsWith("/") ? sitePath(image) : image} width="54" height="54" alt="" loading="lazy" decoding="async" />}
+                <div>
+                  <h3>{title}</h3>
+                  <p class="subtle">Issued {issued}</p>
+                </div>
+              </div>
+              {link && <a class="text-button" href={link} aria-label={`Verify certification for ${title}`}>Verify certification <span aria-hidden="true">↗</span></a>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</main>
+</Portfolio>
+
+<script>
+  const controls = document.querySelector<HTMLElement>("[data-credential-controls]");
+  const buttons = controls?.querySelectorAll<HTMLButtonElement>("[data-category-filter]");
+  const count = controls?.querySelector("[role=status]");
+  const groups = document.querySelectorAll<HTMLElement>("#credentials-list section");
+
+  if (controls && buttons && count) {
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const category = button.value;
+        let total = 0;
+        for (const group of groups) {
+          let visible = 0;
+          for (const entry of group.querySelectorAll<HTMLElement>("[data-categories]")) {
+            entry.hidden = category !== "all" && !entry.dataset.categories?.split(" ").includes(category);
+            visible += Number(!entry.hidden);
+          }
+          group.hidden = visible === 0;
+          total += visible;
+        }
+        for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+        count.textContent = total === 1 ? "1 certification" : `${total} certifications`;
+      });
+    }
+    controls.hidden = false;
+  }
+</script>
