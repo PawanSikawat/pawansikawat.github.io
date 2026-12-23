@@ -112,6 +112,13 @@ strong { font-weight: 700; }
 .activity-title span { font: .72rem var(--mono); color: var(--quiet); }
 .activity-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; width: min(100%, 32rem); margin: 1rem auto 0; }
 .activity-total { display: block; width: 100%; color: #768390; }
+@media (prefers-reduced-motion: no-preference) {
+  .activity-total[data-entrance="waiting"] text { opacity: 0; }
+  .activity-total[data-entrance="animate"] text { animation: activity-total-fade .5s linear 1.2s both; }
+  .activity-total[data-entrance="animate"] text:nth-of-type(2) { animation-delay: 1.3s; }
+  .activity-total[data-entrance="animate"] text:nth-of-type(3) { animation-delay: 1.4s; }
+}
+@keyframes activity-total-fade { from { opacity: 0; } to { opacity: 1; } }
 .activity-message { min-height: 4.7rem; display: grid; place-items: center; padding: 1.2rem; color: var(--quiet); text-align: center; background: var(--tint); border-radius: 5px; font-size: .92rem; }
 .activity-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: .85rem; }
 .page-hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.2rem, 5vw, 4.5rem); }

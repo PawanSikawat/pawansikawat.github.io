@@ -31,3 +31,35 @@ try {
     </div>
   </div>
 </div></section>
+
+<script>
+  const total = document.querySelector<SVGSVGElement>(".activity-total");
+  const streak = total?.parentElement?.querySelector("img");
+
+  if (total && streak && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const totalCard = total;
+    const streakImage = streak;
+    let timeout: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      timeout = window.setTimeout(() => finish(false), 4000);
+    });
+
+    function finish(animate: boolean) {
+      if (totalCard.dataset.entrance !== "waiting") return;
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      if (animate) totalCard.dataset.entrance = "animate";
+      else delete totalCard.dataset.entrance;
+    }
+
+    totalCard.dataset.entrance = "waiting";
+    if (streakImage.complete) finish(streakImage.naturalWidth > 0);
+    else {
+      streakImage.addEventListener("load", () => finish(true), { once: true });
+      streakImage.addEventListener("error", () => finish(false), { once: true });
+      observer.observe(totalCard);
+    }
+  }
+</script>
