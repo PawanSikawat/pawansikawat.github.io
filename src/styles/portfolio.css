@@ -148,12 +148,16 @@ strong { font-weight: 700; }
 .position .tenure { color: var(--accent); font: .75rem/1.5 var(--mono); margin-bottom: .45rem; }
 .position .role-title { font: inherit; font-weight: 690; letter-spacing: 0; }
 .position .subrole { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+.credential-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-bottom: 1rem; }
+.credential-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.credential-filters [aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-fg); }
+.credential-count { margin: 0; font-size: .85rem; }
 .credential-list { padding-bottom: 4rem; }
 .credential-list .position { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .credential-list .position h2 { font-size: clamp(1.4rem, 2.7vw, 2.15rem); }
 .credential-list ul { list-style: none; margin: 0; padding: 0; }
 .credential-list li { display: flex; align-items: center; justify-content: space-between; gap: .45rem 1rem; }
-.credential-list li + li { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .8rem; }
+.credential-list li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .8rem; }
 .credential-entry { display: flex; align-items: center; gap: .8rem; }
 .credential-entry .cert-badge { width: 54px; height: 54px; object-fit: contain; flex: 0 0 auto; }
 .neo4j-mark .n4j-arch { fill: #231f20; }
