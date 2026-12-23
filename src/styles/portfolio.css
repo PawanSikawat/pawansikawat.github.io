@@ -160,10 +160,6 @@ strong { font-weight: 700; }
 .credential-list li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .8rem; }
 .credential-entry { display: flex; align-items: center; gap: .8rem; }
 .credential-entry .cert-badge { width: 54px; height: 54px; object-fit: contain; flex: 0 0 auto; }
-.neo4j-mark .n4j-arch { fill: #231f20; }
-.neo4j-mark .n4j-dots { fill: #014063; }
-:root[data-theme="dark"] .neo4j-mark .n4j-arch { fill: #eef1f6; }
-:root[data-theme="dark"] .neo4j-mark .n4j-dots { fill: #4d90c4; }
 .credential-list li h3 { font: 700 1rem/1.4 var(--sans); letter-spacing: normal; color: var(--ink); }
 .credential-list li p { margin: .18rem 0 0; font-size: .82rem; }
 .credential-list .text-button { white-space: nowrap; }
