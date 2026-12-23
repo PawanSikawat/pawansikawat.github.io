@@ -1,14 +1,65 @@
 ---
-import { github } from "../data/site";
+import { github, githubHandle } from "../data/site";
 
-const graph = "https://ghchart.rshah.org/3b5bdb/PawanSikawat";
-const streak = "https://streak-stats.demolab.com/?user=PawanSikawat&hide_border=true&background=00000000&ring=3b5bdb&fire=3b5bdb&currStreakLabel=3b5bdb&sideLabels=768390&dates=768390&currStreakNum=768390&sideNums=768390&stroke=768390";
+const graph = `https://ghchart.rshah.org/3b5bdb/${githubHandle}`;
+const streak = `https://streak-stats.demolab.com/?user=${githubHandle}&hide_border=true&background=00000000&ring=3b5bdb&fire=3b5bdb&currStreakLabel=3b5bdb&sideLabels=768390&dates=768390&currStreakNum=768390&sideNums=768390&stroke=768390&hide_total_contributions=true&card_width=330`;
+let total: string | undefined;
+try {
+  const calendar = await fetch(`https://github.com/users/${githubHandle}/contributions`, { signal: AbortSignal.timeout(8000) });
+  if (calendar.ok) {
+    total = (await calendar.text()).match(/id="js-contribution-activity-description"[^>]*>\s*([\d,]+)\s+contributions?\s+in the last year\s*</)?.[1];
+  }
+} catch (error) {
+  console.warn("Could not load the GitHub contribution total", error);
+}
 ---
 <section class="section" id="gh-activity"><div class="wrap">
   <div class="section-head"><h2>GitHub activity</h2><a class="text-button" href={github}>GitHub profile ↗</a></div>
   <div class="activity-frame">
     <div class="activity-title"><strong>Public contributions</strong><span>Last 12 months</span></div>
     <a href={github} aria-label="View Pawan Sikawat’s GitHub activity"><img src={graph} alt="GitHub contribution graph over the last year" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="GitHub activity is unavailable. Visit the GitHub profile for recent contributions." hidden></span></a>
-    <a href={github} aria-label="View Pawan Sikawat’s GitHub contribution streak"><img src={streak} alt="GitHub contribution streak and total contributions" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="The contribution streak is unavailable." hidden></span></a>
+    <div class="activity-summary">
+      <svg class="activity-total" viewBox="0 0 165 195" role="img" aria-label={total === undefined ? "Contribution total unavailable" : `${total} contributions in the last 12 months`}>
+        <line x1="164.5" x2="164.5" y1="28" y2="170" stroke="currentColor" vector-effect="non-scaling-stroke" />
+        <g fill="currentColor" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">
+          <text x="82.5" y="80" font-size="28" font-weight="700">{total ?? "—"}</text>
+          <text x="82.5" y="116" font-size="14">Total Contributions</text>
+          <text x="82.5" y="146" font-size="12">{total === undefined ? "Unavailable" : "Last 12 months"}</text>
+        </g>
+      </svg>
+      <a href={github} aria-label="View Pawan Sikawat’s GitHub contribution streak"><img src={streak} alt="Current and longest GitHub contribution streaks" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="The contribution streak is unavailable." hidden></span></a>
+    </div>
   </div>
 </div></section>
+
+<script>
+  const total = document.querySelector<SVGSVGElement>(".activity-total");
+  const streak = total?.parentElement?.querySelector("img");
+
+  if (total && streak && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const totalCard = total;
+    const streakImage = streak;
+    let timeout: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      timeout = window.setTimeout(() => finish(false), 4000);
+    });
+
+    function finish(animate: boolean) {
+      if (totalCard.dataset.entrance !== "waiting") return;
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      if (animate) totalCard.dataset.entrance = "animate";
+      else delete totalCard.dataset.entrance;
+    }
+
+    totalCard.dataset.entrance = "waiting";
+    if (streakImage.complete) finish(streakImage.naturalWidth > 0);
+    else {
+      streakImage.addEventListener("load", () => finish(true), { once: true });
+      streakImage.addEventListener("error", () => finish(false), { once: true });
+      observer.observe(totalCard);
+    }
+  }
+</script>
