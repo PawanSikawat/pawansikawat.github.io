@@ -1,14 +1,36 @@
 ---
-import { github } from "../data/site";
+import { github, githubHandle } from "../data/site";
+import { loadGitHubActivity } from "../data/github-activity";
 
-const graph = "https://ghchart.rshah.org/3b5bdb/PawanSikawat";
-const streak = "https://streak-stats.demolab.com/?user=PawanSikawat&hide_border=true&background=00000000&ring=3b5bdb&fire=3b5bdb&currStreakLabel=3b5bdb&sideLabels=768390&dates=768390&currStreakNum=768390&sideNums=768390&stroke=768390";
+const graph = `https://ghchart.rshah.org/3b5bdb/${githubHandle}`;
+const { year, today, total, streaks } = await loadGitHubActivity(githubHandle);
+const number = new Intl.NumberFormat("en-US");
+const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const dateWithYear = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const streakDates = (streak: { start: number; end: number } | undefined) => {
+  if (!streak) return "";
+  const formatter = new Date(streak.start).getUTCFullYear() === year ? date : dateWithYear;
+  return formatter.formatRange(streak.start, streak.end);
+};
+const stats = [
+  { label: `Contributions in ${year}`, value: total, detail: date.formatRange(Date.UTC(year, 0, 1), today) },
+  { label: "Current streak", value: streaks && (streaks.current?.length ?? 0), detail: streakDates(streaks?.current) },
+  { label: "Longest streak", value: streaks && (streaks.longest?.length ?? 0), detail: streakDates(streaks?.longest) },
+];
 ---
 <section class="section" id="gh-activity"><div class="wrap">
   <div class="section-head"><h2>GitHub activity</h2><a class="text-button" href={github}>GitHub profile ↗</a></div>
   <div class="activity-frame">
     <div class="activity-title"><strong>Public contributions</strong><span>Last 12 months</span></div>
     <a href={github} aria-label="View Pawan Sikawat’s GitHub activity"><img src={graph} alt="GitHub contribution graph over the last year" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="GitHub activity is unavailable. Visit the GitHub profile for recent contributions." hidden></span></a>
-    <a href={github} aria-label="View Pawan Sikawat’s GitHub contribution streak"><img src={streak} alt="GitHub contribution streak and total contributions" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="The contribution streak is unavailable." hidden></span></a>
+    <dl class="activity-stats">
+      {stats.map(({ label, value, detail }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd class="activity-stat-value">{value === undefined ? "—" : number.format(value)}</dd>
+          {value === undefined ? <dd class="activity-stat-detail">Unavailable</dd> : detail && <dd class="activity-stat-detail">{detail}</dd>}
+        </div>
+      ))}
+    </dl>
   </div>
 </div></section>
