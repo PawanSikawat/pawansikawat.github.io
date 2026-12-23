@@ -1,36 +1,33 @@
 ---
 import { github, githubHandle } from "../data/site";
-import { loadGitHubActivity } from "../data/github-activity";
 
 const graph = `https://ghchart.rshah.org/3b5bdb/${githubHandle}`;
-const { year, today, total, streaks } = await loadGitHubActivity(githubHandle);
-const number = new Intl.NumberFormat("en-US");
-const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-const dateWithYear = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const streakDates = (streak: { start: number; end: number } | undefined) => {
-  if (!streak) return "";
-  const formatter = new Date(streak.start).getUTCFullYear() === year ? date : dateWithYear;
-  return formatter.formatRange(streak.start, streak.end);
-};
-const stats = [
-  { label: `Contributions in ${year}`, value: total, detail: date.formatRange(Date.UTC(year, 0, 1), today) },
-  { label: "Current streak", value: streaks && (streaks.current?.length ?? 0), detail: streakDates(streaks?.current) },
-  { label: "Longest streak", value: streaks && (streaks.longest?.length ?? 0), detail: streakDates(streaks?.longest) },
-];
+const streak = `https://streak-stats.demolab.com/?user=${githubHandle}&hide_border=true&background=00000000&ring=3b5bdb&fire=3b5bdb&currStreakLabel=3b5bdb&sideLabels=768390&dates=768390&currStreakNum=768390&sideNums=768390&stroke=768390&hide_total_contributions=true&card_width=330`;
+let total: string | undefined;
+try {
+  const calendar = await fetch(`https://github.com/users/${githubHandle}/contributions`, { signal: AbortSignal.timeout(8000) });
+  if (calendar.ok) {
+    total = (await calendar.text()).match(/id="js-contribution-activity-description"[^>]*>\s*([\d,]+)\s+contributions?\s+in the last year\s*</)?.[1];
+  }
+} catch (error) {
+  console.warn("Could not load the GitHub contribution total", error);
+}
 ---
 <section class="section" id="gh-activity"><div class="wrap">
   <div class="section-head"><h2>GitHub activity</h2><a class="text-button" href={github}>GitHub profile ↗</a></div>
   <div class="activity-frame">
     <div class="activity-title"><strong>Public contributions</strong><span>Last 12 months</span></div>
     <a href={github} aria-label="View Pawan Sikawat’s GitHub activity"><img src={graph} alt="GitHub contribution graph over the last year" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="GitHub activity is unavailable. Visit the GitHub profile for recent contributions." hidden></span></a>
-    <dl class="activity-stats">
-      {stats.map(({ label, value, detail }) => (
-        <div>
-          <dt>{label}</dt>
-          <dd class="activity-stat-value">{value === undefined ? "—" : number.format(value)}</dd>
-          {value === undefined ? <dd class="activity-stat-detail">Unavailable</dd> : detail && <dd class="activity-stat-detail">{detail}</dd>}
-        </div>
-      ))}
-    </dl>
+    <div class="activity-summary">
+      <svg class="activity-total" viewBox="0 0 165 195" role="img" aria-label={total === undefined ? "Contribution total unavailable" : `${total} contributions in the last 12 months`}>
+        <line x1="164.5" x2="164.5" y1="28" y2="170" stroke="currentColor" vector-effect="non-scaling-stroke" />
+        <g fill="currentColor" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">
+          <text x="82.5" y="80" font-size="28" font-weight="700">{total ?? "—"}</text>
+          <text x="82.5" y="116" font-size="14">Total Contributions</text>
+          <text x="82.5" y="146" font-size="12">{total === undefined ? "Unavailable" : "Last 12 months"}</text>
+        </g>
+      </svg>
+      <a href={github} aria-label="View Pawan Sikawat’s GitHub contribution streak"><img src={streak} alt="Current and longest GitHub contribution streaks" loading="lazy" decoding="async" /><span class="activity-message" role="status" data-image-status="The contribution streak is unavailable." hidden></span></a>
+    </div>
   </div>
 </div></section>

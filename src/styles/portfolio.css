@@ -110,13 +110,8 @@ strong { font-weight: 700; }
 .activity-frame img { width: 100%; height: auto; }
 .activity-title strong { font-size: .9rem; }
 .activity-title span { font: .72rem var(--mono); color: var(--quiet); }
-.activity-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 39rem); margin: 1.75rem auto .4rem; text-align: center; }
-.activity-stats > div { display: grid; grid-template-rows: 3.6rem 2.6rem auto; align-items: center; padding-inline: .35rem; }
-.activity-stats > div + div { border-inline-start: 1px solid var(--line); }
-.activity-stats dt { grid-row: 2; font-size: .87rem; font-weight: 650; line-height: 1.2; }
-.activity-stats dd { margin: 0; }
-.activity-stat-value { grid-row: 1; color: var(--accent); font-size: clamp(1.25rem, 3.5vw, 1.8rem); font-weight: 700; font-variant-numeric: tabular-nums; }
-.activity-stat-detail { grid-row: 3; color: var(--quiet); font-size: .75rem; line-height: 1.25; }
+.activity-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; width: min(100%, 32rem); margin: 1rem auto 0; }
+.activity-total { display: block; width: 100%; color: #768390; }
 .activity-message { min-height: 4.7rem; display: grid; place-items: center; padding: 1.2rem; color: var(--quiet); text-align: center; background: var(--tint); border-radius: 5px; font-size: .92rem; }
 .activity-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: .85rem; }
 .page-hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.2rem, 5vw, 4.5rem); }
